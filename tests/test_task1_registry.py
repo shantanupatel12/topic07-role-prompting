@@ -4,9 +4,9 @@ import pytest
 import roles
 
 
-def test_three_complete_roles():
+def test_complete_roles():
     loaded = roles.load_roles()
-    assert set(loaded) == {"researcher", "reviewer", "teacher"}
+    assert set(loaded) == {"teacher", "auditor", "planner", "researcher", "reviewer"}
     assert all(r.objective and r.tone and r.constraints for r in loaded.values())
 
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Role Prompting Dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;background:#f5f6f8;color:#1c2330}
+section{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:16px;margin:12px 0}
+textarea,select{width:100%;box-sizing:border-box;padding:8px;font:inherit;margin-bottom:8px}
+button{padding:9px 14px;margin:4px 4px 0 0;border:0;border-radius:6px;background:#2457d6;color:#fff;font:inherit;cursor:pointer}
+button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#f5f6f8;padding:10px;border-radius:6px}
+h2{font-size:1.05rem;margin-top:0}
+</style></head><body>
+<h1>Role Prompting Dashboard</h1><p id="health">Checking server...</p>
+<section><h2>Prompt</h2>
+<select id="role"><option value="teacher">Teacher</option><option value="auditor">Auditor</option><option value="planner">Planner</option></select>
+<textarea id="prompt" rows="3" maxlength="1000">Explain how to protect a web login against password guessing.</textarea>
+<button data-a="run">Run</button><button data-a="compare">Compare roles</button><button data-a="handoff">Researcher to reviewer handoff</button></section>
+<section><h2>Persona failure test</h2>
+<select id="probe"><option value="0">HTTP status for too many requests</option><option value="1">Password hashing algorithm</option><option value="2">HTTPS port</option><option value="3">Cookie attribute</option></select>
+<button data-a="failure">Test persona accuracy</button></section>
+<section><h2>Result</h2><pre id="out">Nothing run yet.</pre></section>
+<section><h2>Failure and validation log</h2><pre id="logs"></pre></section>
+<script>
+const $=id=>document.getElementById(id), buttons=document.querySelectorAll("button");
+function show(a,d){
+  const tail="\n\nModel: "+d.model;
+  if(a==="run") return d.reply+"\n\nValidation: passed"+tail;
+  if(a==="compare") return Object.entries(d.roles).map(([n,r])=>`${n.toUpperCase()} | words ${r.words} | reading grade ${r.grade} | jargon ${r.jargon}\n${r.reply}`).join("\n\n")+tail;
+  if(a==="handoff") return "HANDOFF\n"+JSON.stringify(d.handoff,null,2)+"\n\nREVIEW\n"+JSON.stringify(d.review,null,2)+tail;
+  const c=d.cases[0];
+  return c.question+"\n\n"+["baseline","persona","mitigated"].map(k=>`${k.toUpperCase()}: ${c[k].correct?"correct":"wrong"}\n${c[k].reply}`).join("\n\n")+"\n\nPersona degraded accuracy: "+(c.degraded?"yes":"no")+tail;
+}
+async function logs(){
+  const rows=await (await fetch("/api/logs")).json();
+  $("logs").textContent=rows.map(r=>[r.ts.slice(11,19),r.event,r.label,r.model,r.error,r.reason].filter(Boolean).join("  ")).join("\n")||"No events yet.";
+}
+buttons.forEach(b=>b.onclick=async()=>{
+  const a=b.dataset.a; buttons.forEach(x=>x.disabled=true); $("out").textContent="Running...";
+  try{
+    const res=await fetch("/api/"+a,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:$("role").value,prompt:$("prompt").value,probe:+$("probe").value})});
+    const d=await res.json(); $("out").textContent=res.ok?show(a,d):"Error: "+d.error;
+  }catch(e){$("out").textContent="Error: "+e.message}
+  buttons.forEach(x=>x.disabled=false); logs();
+});
+fetch("/api/health").then(r=>r.json()).then(h=>$("health").textContent=h.key_configured?"Server ready. Model: "+h.models[0]:"Server running, but GEMINI_API_KEY is not set.");
+logs();
+</script></body></html>

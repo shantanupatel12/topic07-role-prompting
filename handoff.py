@@ -31,7 +31,7 @@ def _strings(value: Any, name: str, allow_empty: bool) -> list[str]:
 
 
 def _object(raw: str) -> dict:
-    data = json.loads(raw.strip())
+    data = json.loads(raw.strip().removeprefix("```json").strip("`").strip())
     if not isinstance(data, dict):
         raise ValueError("reply must be a JSON object")
     return data

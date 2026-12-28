@@ -38,9 +38,13 @@ def metrics(text: str, terms: list[str]) -> dict:
             "jargon": hits, "jargon_per_100_words": round(100 * hits / words, 1) if words else 0.0}
 
 
+PERSONAS = ("teacher", "auditor", "planner")
+
+
 def compare(task: str, terms: list[str], client: Any, steps: llm.Steps) -> dict:
     results = {}
-    for name, role in load_roles().items():
+    roles = load_roles()
+    for name, role in ((n, roles[n]) for n in PERSONAS):
         reply = Agent(role, client, steps).ask(task)
         results[name] = {**metrics(reply, terms), "reply": reply}
     return results

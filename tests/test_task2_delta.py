@@ -4,10 +4,10 @@ from delta import compare, metrics, reading_grade
 
 def test_delta_measures_each_role(fake):
     def reply(messages):
-        return "Use MFA." if "reviewer" in messages[0]["content"] else "Lock the door well."
+        return "Use MFA." if "auditor" in messages[0]["content"] else "Lock the door well."
 
     result = compare("task", ["mfa"], fake(reply), llm.Steps())
-    assert result["reviewer"]["jargon"] == 1 and result["teacher"]["jargon"] == 0
+    assert result["auditor"]["jargon"] == 1 and result["teacher"]["jargon"] == 0
 
 
 def test_partial_words_are_not_jargon():

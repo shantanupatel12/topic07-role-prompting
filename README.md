@@ -1,6 +1,6 @@
 # Topic 7: Create and Validate Role Prompting
 
-Three personas (researcher, reviewer, teacher) defined in config, with measured behaviour
+Teacher, auditor and planner personas, plus researcher and reviewer for the handoff, defined in config, with measured behaviour
 differences, isolated histories, a structured handoff and a persona failure log.
 
 ## Setup (Windows PowerShell, Python 3.10+)
@@ -29,6 +29,10 @@ For OpenAI, set only `OPENAI_API_KEY`.
 | Tests | `pytest -q` | terminal | no |
 
 Every model call, retry, rejection and handoff is appended to `traces/trace.jsonl`.
+
+## Web dashboard
+`app.py` serves `static/index.html` on `PORT`. Set `GEMINI_API_KEY` on the server, then run `python app.py`.
+It offers Teacher, Auditor and Planner, comparison, handoff, the persona failure test and a log view.
 
 ## Structure
 `config/` roles and evaluation data, `roles.py` registry, `llm.py` guardrails, `agent.py` isolated

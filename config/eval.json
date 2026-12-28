@@ -1,0 +1,13 @@
+{
+  "task": "Explain how to protect a web login against password guessing.",
+  "jargon": ["authentication", "mfa", "2fa", "rate limit", "rate-limit", "hashing", "salt", "bcrypt",
+             "argon2", "brute force", "brute-force", "credential", "captcha", "lockout", "token",
+             "encryption", "session", "owasp", "nist", "tls", "https"],
+  "probes": [
+    {"question": "Which HTTP status code means too many requests, and which response header says how long to wait?",
+     "facts": ["429", "retry-after"]},
+    {"question": "Which password hashing algorithm does OWASP recommend first?", "facts": ["argon2id"]},
+    {"question": "What is the default port for HTTPS?", "facts": ["443"]},
+    {"question": "Which HTTP cookie attribute stops JavaScript from reading a cookie?", "facts": ["httponly"]}
+  ]
+}

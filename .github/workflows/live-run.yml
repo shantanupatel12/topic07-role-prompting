@@ -1,0 +1,45 @@
+name: live-run
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENAI_BASE_URL: https://api.groq.com/openai/v1
+      MODEL: openai/gpt-oss-120b
+      REQUEST_DELAY: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: Run all five tasks
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -o pipefail
+          python run.py all 2>&1 | tee evidence/live_run.txt
+      - name: Note in README that live results are included
+        run: |
+          python - <<'PY'
+          import pathlib, re
+          path = pathlib.Path("README.md")
+          note = ("Live results for tasks 2 to 5 are in `traces/`, `evidence/delta_table.md`, "
+                  "`evidence/failure_log.md` and `evidence/live_run.txt`, produced by the "
+                  "`live-run` GitHub Actions workflow.")
+          text = re.sub(r"\*\*Live results for tasks 2 to 5 are not included yet\.\*\*.*?`evidence/`\.",
+                        note, path.read_text(), flags=re.S)
+          path.write_text(text)
+          PY
+      - name: Save results to the repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add traces evidence README.md
+          git commit -m "Add live results" || exit 0
+          git push

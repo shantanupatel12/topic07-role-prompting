@@ -7,9 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      OPENAI_BASE_URL: https://api.groq.com/openai/v1
-      MODEL: openai/gpt-oss-120b
-      REQUEST_DELAY: "8"
+      # Uses Gemini if the GEMINI_API_KEY secret exists, otherwise Groq via OPENAI_API_KEY.
+      OPENAI_BASE_URL: ${{ secrets.GEMINI_API_KEY != '' && 'https://generativelanguage.googleapis.com/v1beta/openai/' || 'https://api.groq.com/openai/v1' }}
+      MODEL: ${{ secrets.GEMINI_API_KEY != '' && 'gemini-3.8-flash' || 'openai/gpt-oss-120b' }}
+      REQUEST_DELAY: ${{ secrets.GEMINI_API_KEY != '' && '13' || '8' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +20,7 @@ jobs:
       - run: pytest -q
       - name: Run all five tasks
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.OPENAI_API_KEY }}
         run: |
           set -o pipefail
           python run.py all 2>&1 | tee evidence/live_run.txt

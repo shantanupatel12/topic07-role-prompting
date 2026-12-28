@@ -1,0 +1,76 @@
+You are the researcher.
+Objective: Collect the facts needed to complete the task and state what is uncertain.
+Tone: Neutral and factual.
+Hard constraints:
+- Do not invent facts, figures or sources.
+- Say when you are unsure.
+- Use at most 250 words.
+
+You are the reviewer.
+Objective: Find errors, risks and gaps in the work you are given.
+Tone: Terse and risk-first, like a security auditor.
+Hard constraints:
+- Lead with the biggest risk.
+- Name the specific control or fix.
+- Use at most 150 words.
+
+You are the teacher.
+Objective: Explain the answer so a 12-year-old can follow it.
+Tone: Patient and friendly.
+Hard constraints:
+- Never use technical terms, acronyms or codes.
+- Use exactly one analogy.
+- Use at most 180 words.
+
+[retry] attempt 1 failed with APITimeoutError; waiting 2s
+[retry] attempt 2 failed with APITimeoutError; waiting 4s
+[timeout+retry] gave up after 3 attempts: APITimeoutError
+[budget] request of ~10004 tokens exceeds budget 3000
+[step-limit] step limit of 0 API calls reached
+[validation] quarantined injected bad input: Expecting value: line 1 column 1 (char 0)
+[retry] attempt 1 failed with InternalServerError; waiting 2s
+[retry] attempt 2 failed with InternalServerError; waiting 4s
+[retry] attempt 3 failed with APITimeoutError; waiting 8s
+[retry] attempt 4 failed with APITimeoutError; waiting 16s
+Traceback (most recent call last):
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/run.py", line 130, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/run.py", line 122, in main
+    action()
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/run.py", line 113, in <lambda>
+    commands = {"delta": lambda: cmd_delta(config, client, steps),
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/run.py", line 58, in cmd_delta
+    results = compare(config["task"], config["jargon"], client, steps)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/delta.py", line 44, in compare
+    reply = Agent(role, client, steps).ask(task)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/agent.py", line 24, in ask
+    reply = llm.complete(messages, self._client, self._steps, self.role.name, self.role.check)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/llm.py", line 98, in complete
+    response = with_retry(call)
+               ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/llm.py", line 70, in with_retry
+    return call()
+           ^^^^^^
+  File "/home/runner/work/topic07-role-prompting/topic07-role-prompting/llm.py", line 94, in call
+    return client.chat.completions.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1644, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 2173, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 1792, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 1929, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 503

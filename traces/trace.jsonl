@@ -4,3 +4,14 @@
 {"ts": "2026-12-28T06:57:04.818248+00:00", "event": "budget_reject", "label": "demo", "tokens": 10004, "budget": 3000}
 {"ts": "2026-12-28T06:57:04.818339+00:00", "event": "step_limit", "limit": 0, "message": "step limit reached"}
 {"ts": "2026-12-28T06:57:04.820365+00:00", "event": "quarantine", "label": "injected-bad-input", "reason": "Expecting value: line 1 column 1 (char 0)", "raw": "Looks fine to me!"}
+{"ts": "2026-12-28T07:29:35.968549+00:00", "event": "retry", "attempt": 1, "error": "APITimeoutError", "delay_s": 2}
+{"ts": "2026-12-28T07:29:38.471222+00:00", "event": "retry", "attempt": 2, "error": "APITimeoutError", "delay_s": 4}
+{"ts": "2026-12-28T07:29:42.973797+00:00", "event": "call_failed", "attempt": 3, "error": "APITimeoutError"}
+{"ts": "2026-12-28T07:29:42.974021+00:00", "event": "budget_reject", "label": "demo", "tokens": 10004, "budget": 3000}
+{"ts": "2026-12-28T07:29:42.974068+00:00", "event": "step_limit", "limit": 0, "message": "step limit reached"}
+{"ts": "2026-12-28T07:29:42.975533+00:00", "event": "quarantine", "label": "injected-bad-input", "reason": "Expecting value: line 1 column 1 (char 0)", "raw": "Looks fine to me!"}
+{"ts": "2026-12-28T07:29:47.159917+00:00", "event": "retry", "attempt": 1, "error": "InternalServerError", "delay_s": 2}
+{"ts": "2026-12-28T07:29:50.677029+00:00", "event": "retry", "attempt": 2, "error": "InternalServerError", "delay_s": 4}
+{"ts": "2026-12-28T07:30:24.681945+00:00", "event": "retry", "attempt": 3, "error": "APITimeoutError", "delay_s": 8}
+{"ts": "2026-12-28T07:31:02.705636+00:00", "event": "retry", "attempt": 4, "error": "APITimeoutError", "delay_s": 16}
+{"ts": "2026-12-28T07:31:29.836152+00:00", "event": "call_failed", "attempt": 5, "error": "InternalServerError"}

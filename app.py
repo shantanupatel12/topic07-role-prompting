@@ -63,7 +63,7 @@ def safe_logs() -> list[dict]:
     path = llm.TRACES / "trace.jsonl"
     if not path.exists():
         return []
-    keep = ("ts", "event", "label", "model", "reason", "error", "attempt", "latency_s")
+    keep = ("ts", "event", "label", "model", "error", "attempt", "latency_s")
     lines = path.read_text(encoding="utf-8").splitlines()[-40:]
     return [{k: v for k, v in json.loads(line).items() if k in keep} for line in reversed(lines)]
 
@@ -100,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self) -> None:
-        if self.path == "/":
+        if self.path.split("?")[0] == "/":
             self.send(200, (ROOT / "static" / "index.html").read_bytes(), "text/html; charset=utf-8")
         elif self.path == "/api/health":
             self.send(200, {"ok": True, "key_configured": bool(os.getenv("GEMINI_API_KEY")),

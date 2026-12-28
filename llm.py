@@ -42,7 +42,7 @@ class Steps:
 
 
 def trace(event: str, **data: Any) -> None:
-    TRACES.mkdir(exist_ok=True)
+    TRACES.mkdir(parents=True, exist_ok=True)
     record = {"ts": datetime.now(timezone.utc).isoformat(), "event": event, **data}
     with (TRACES / "trace.jsonl").open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record) + "\n")

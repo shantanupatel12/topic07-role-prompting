@@ -31,7 +31,7 @@ function show(a,d){
 }
 async function logs(){
   const rows=await (await fetch("/api/logs")).json();
-  $("logs").textContent=rows.map(r=>[r.ts.slice(11,19),r.event,r.label,r.model,r.error,r.reason].filter(Boolean).join("  ")).join("\n")||"No events yet.";
+  $("logs").textContent=rows.map(r=>[r.ts.slice(11,19),r.event,r.label,r.model,r.error].filter(Boolean).join("  ")).join("\n")||"No events yet.";
 }
 buttons.forEach(b=>b.onclick=async()=>{
   const a=b.dataset.a; buttons.forEach(x=>x.disabled=true); $("out").textContent="Running...";

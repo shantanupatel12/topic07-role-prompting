@@ -44,8 +44,8 @@ PERSONAS = ("teacher", "auditor", "planner")
 def compare(task: str, terms: list[str], client: Any, steps: llm.Steps) -> dict:
     results = {}
     roles = load_roles()
-    for name, role in ((n, roles[n]) for n in PERSONAS):
-        reply = Agent(role, client, steps).ask(task)
+    for name in PERSONAS:
+        reply = Agent(roles[name], client, steps).ask(task)
         results[name] = {**metrics(reply, terms), "reply": reply}
     return results
 

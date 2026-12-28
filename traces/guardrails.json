@@ -1,0 +1,6 @@
+[
+  "[timeout+retry] gave up after 3 attempts: APITimeoutError",
+  "[budget] request of ~10004 tokens exceeds budget 3000",
+  "[step-limit] step limit of 0 API calls reached",
+  "[validation] quarantined injected bad input: Expecting value: line 1 column 1 (char 0)"
+]

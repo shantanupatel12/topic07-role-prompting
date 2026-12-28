@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/v7b/bin/python
+rootdir: /home/claude/topic07-role-prompting
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_cli_reports.py::test_failure_log_states_when_nothing_degraded PASSED [  5%]
+tests/test_guardrails.py::test_retry_backs_off_and_is_capped PASSED      [ 11%]
+tests/test_guardrails.py::test_non_transient_error_is_not_retried PASSED [ 17%]
+tests/test_guardrails.py::test_budget_blocks_the_call PASSED             [ 23%]
+tests/test_guardrails.py::test_step_limit PASSED                         [ 29%]
+tests/test_guardrails.py::test_real_client_times_out_against_silent_server PASSED [ 35%]
+tests/test_task1_registry.py::test_three_complete_roles PASSED           [ 41%]
+tests/test_task1_registry.py::test_broken_config_fails PASSED            [ 47%]
+tests/test_task2_delta.py::test_delta_measures_each_role PASSED          [ 52%]
+tests/test_task2_delta.py::test_partial_words_are_not_jargon PASSED      [ 58%]
+tests/test_task2_delta.py::test_reading_grade_rises_with_complexity PASSED [ 64%]
+tests/test_task3_isolation.py::test_history_never_reaches_the_other_agent PASSED [ 70%]
+tests/test_task3_isolation.py::test_outside_edit_cannot_change_memory PASSED [ 76%]
+tests/test_task4_handoff.py::test_structured_handoff_reaches_reviewer PASSED [ 82%]
+tests/test_task4_handoff.py::test_unstructured_reply_is_quarantined PASSED [ 88%]
+tests/test_task5_failure.py::test_degradation_and_mitigation_are_recorded PASSED [ 94%]
+tests/test_task5_failure.py::test_no_degradation_is_not_invented PASSED  [100%]
+
+============================== 17 passed in 8.37s ==============================

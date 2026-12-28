@@ -1,0 +1,6 @@
+{"ts": "2026-12-28T06:56:57.812788+00:00", "event": "retry", "attempt": 1, "error": "APITimeoutError", "delay_s": 2}
+{"ts": "2026-12-28T06:57:00.315440+00:00", "event": "retry", "attempt": 2, "error": "APITimeoutError", "delay_s": 4}
+{"ts": "2026-12-28T06:57:04.818018+00:00", "event": "call_failed", "attempt": 3, "error": "APITimeoutError"}
+{"ts": "2026-12-28T06:57:04.818248+00:00", "event": "budget_reject", "label": "demo", "tokens": 10004, "budget": 3000}
+{"ts": "2026-12-28T06:57:04.818339+00:00", "event": "step_limit", "limit": 0, "message": "step limit reached"}
+{"ts": "2026-12-28T06:57:04.820365+00:00", "event": "quarantine", "label": "injected-bad-input", "reason": "Expecting value: line 1 column 1 (char 0)", "raw": "Looks fine to me!"}
